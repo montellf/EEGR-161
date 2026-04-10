@@ -1,0 +1,77 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <iomanip>
+
+void showWelcome() {
+    std::cout << "========================================" << std::endl;
+    std::cout << "      WELCOME TO THE GALACTIC GEAR HUB   " << std::endl;
+    std::cout << "      Equipping explorers since year 3042 " << std::endl;
+    std::cout << "========================================" << std::endl;
+}
+
+double calculateTotal(double subtotal) {
+    const double SPACE_TAX = 0.08;
+    return subtotal + (subtotal * SPACE_TAX);
+}
+
+int main() {
+    // Data Structures
+    std::vector<std::string> inventory = {"Oxygen Tank", "Ion Boots", "Star Map", "Laser Pointer"};
+    double prices[] = {150.0, 200.50, 50.25, 12.0}; 
+    std::vector<std::string> cart;
+    double subtotal = 0.0;
+    int choice;
+    bool shopping = true;
+
+    showWelcome();
+
+    while (shopping) {
+        std::cout << "\nAvailable Inventory:" << std::endl;
+        for (int i = 0; i < inventory.size(); i++) {
+            std::cout << i + 1 << ". " << inventory[i] << " - $" << prices[i] << std::endl;
+        }
+        std::cout << "5. Checkout & Launch" << std::endl;
+        std::cout << "\nWhat would you like to buy? (Enter 1-5): ";
+        std::cin >> choice;
+
+        if (choice >= 1 && choice <= 4) {
+            int index = choice - 1;
+            std::cout << "Added " << inventory[index] << " to your cargo hold." << std::endl;
+            cart.push_back(inventory[index]);
+            subtotal += prices[index];
+        } else if (choice == 5) {
+            shopping = false;
+        } else {
+            std::cout << "Invalid transmission. Please try again." << std::endl;
+        }
+    }
+
+    // --- FINAL CARGO MANIFEST & MEMORY DIAGNOSTICS ---
+    std::cout << "\n" << std::setfill('=') << std::setw(40) << "" << std::endl;
+    std::cout << "       SYSTEM MEMORY DIAGNOSTICS" << std::endl;
+    std::cout << std::setfill('=') << std::setw(40) << "" << std::setfill(' ') << std::endl;
+
+    // Displaying addresses of simple variables
+    std::cout << "Subtotal Variable Address: " << &subtotal << std::endl;
+    std::cout << "Choice Variable Address:   " << &choice << std::endl;
+    std::cout << "Shopping Flag Address:    " << &shopping << std::endl;
+
+    // Displaying addresses of array elements
+    std::cout << "\nPrice Array Base Address:  " << &prices << std::endl;
+    for(int i = 0; i < 4; i++) {
+        std::cout << "  Price[" << i << "] Address:      " << &prices[i] << std::endl;
+    }
+
+    // Displaying addresses of vector elements
+    // Note: The vector object itself is on the stack, but its data is on the heap.
+    std::cout << "\nInventory Vector Address:  " << &inventory << std::endl;
+    if (!inventory.empty()) {
+        std::cout << "  First Element Address:   " << &inventory[0] << " (Heap)" << std::endl;
+    }
+
+    std::cout << "\nFinal Total (inc. tax): $" << calculateTotal(subtotal) << std::endl;
+    std::cout << "========================================" << std::endl;
+
+    return 0;
+}
